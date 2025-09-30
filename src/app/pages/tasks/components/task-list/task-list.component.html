@@ -1,0 +1,24 @@
+<ion-list *ngIf="tasks?.length">
+  <ion-item
+    *ngFor="let taskGroup of taskGroups; let i = index"
+    [formGroup]="taskGroup"
+    lines="full"
+  >
+    <ion-label class="ion-text-wrap">
+      <h2>{{ taskGroup.get('title')?.value }}</h2>
+    </ion-label>
+    <ion-checkbox
+      slot="end"
+      formControlName="completed"
+      (ionChange)="toggle.emit(i)"
+    ></ion-checkbox>
+  </ion-item>
+
+  <ion-infinite-scroll (ionInfinite)="loadMore.emit($event)">
+    <ion-infinite-scroll-content
+      loadingSpinner="bubbles"
+      loadingText="Loading more tasks...">
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+</ion-list>

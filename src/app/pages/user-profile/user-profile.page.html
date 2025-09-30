@@ -1,0 +1,120 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Crear / Editar Usuari</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="userForm" (ngSubmit)="saveUser()">
+
+    <ion-item>
+      <ion-label position="floating">Nom</ion-label>
+      <ion-input type="text" formControlName="name"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Cognoms</ion-label>
+      <ion-input type="text" formControlName="surname"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Username</ion-label>
+      <ion-input type="text" formControlName="username"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Email</ion-label>
+      <ion-input type="email" formControlName="email"></ion-input>
+    </ion-item>
+
+    
+    <ion-item>
+      <ion-label>Data naixement</ion-label>
+      <ion-button
+        id="birthdate-button"
+        slot="end"
+        fill="outline"
+        color="primary"
+      >
+        {{
+          userForm.get('birthdate')?.value
+            ? (userForm.get('birthdate')?.value | date: 'dd MMM yyyy')
+            : 'Seleccionar Data'
+        }}
+      </ion-button>
+    </ion-item>
+
+    <ion-modal trigger="birthdate-button" [keepContentsMounted]="true">
+      <ng-template>
+        <ion-datetime
+          id="birthdate"
+          presentation="date"
+          [min]="minDate"
+          [max]="maxDate"
+          [value]="userForm.get('birthdate')?.value"
+          (ionChange)="onBirthdateChange($event)"
+          [showDefaultButtons]="true"
+          [showClearButton]="true"
+          [formatOptions]="{
+            date: {
+              weekday: 'short',
+              month: 'long',
+              day: '2-digit'
+            }
+          }"
+        ></ion-datetime>
+      </ng-template>
+    </ion-modal>
+
+    <ion-item lines="none">
+      <ion-label>Foto</ion-label>
+      <ion-buttons slot="end">
+        <ion-button color="primary" (click)="takePhoto()">
+          Fer Foto
+        </ion-button>
+        <ion-button color="secondary" (click)="pickFromGallery()">
+          Triar de Galeria
+        </ion-button>
+      </ion-buttons>
+    </ion-item>
+
+    <div *ngIf="photo" class="ion-text-center ion-margin-top">
+      <ion-img [src]="photo" style="max-width: 200px; margin: auto;"></ion-img>
+      <ion-button color="medium" expand="block" (click)="clearPhoto()">
+        Esborrar Foto
+      </ion-button>
+    </div>
+
+    <ion-button
+      type="submit"
+      expand="block"
+      color="success"
+      [disabled]="!userForm.valid"
+      class="ion-margin-top"
+    >
+      Guardar Usuari
+    </ion-button>
+  </form>
+
+  <div *ngIf="savedUser" class="ion-margin-top">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Dades Usuari</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p><strong>Nom:</strong> {{ savedUser.name }}</p>
+        <p><strong>Cognoms:</strong> {{ savedUser.surname }}</p>
+        <p><strong>Username:</strong> {{ savedUser.username }}</p>
+        <p><strong>Email:</strong> {{ savedUser.email }}</p>
+        <p><strong>Data naixement:</strong> {{ savedUser.birthdate | date }}</p>
+        <div *ngIf="savedUser.photo">
+          <ion-img [src]="savedUser.photo" style="max-width: 200px;"></ion-img>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <ion-button [routerLink]="'/'" expand="block" color="medium" class="ion-margin-top">
+    Tornar a Home
+  </ion-button>
+</ion-content>

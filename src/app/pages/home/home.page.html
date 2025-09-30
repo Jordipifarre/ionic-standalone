@@ -1,0 +1,45 @@
+<ion-header translucent="true">
+  <ion-toolbar>
+    <ion-title>Home</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen class="ion-padding">
+  
+  <ion-card [routerLink]="'/tasks'" button>
+    <ion-toolbar color="primary">
+      <ion-title>Tasks</ion-title>
+    </ion-toolbar>
+    <div class="ion-padding">
+      <p>Accedeix al llistat de tasques.</p>
+    </div>
+  </ion-card>
+
+  <ion-card [routerLink]="'/user-profile'" button>
+    <ion-toolbar color="secondary">
+      <ion-title>User Profile</ion-title>
+    </ion-toolbar>
+    <div class="ion-padding">
+      <p>Veure o editar el teu perfil d'usuari.</p>
+    </div>
+  </ion-card>
+
+  <ion-card [routerLink]="'/menu'" button>
+    <ion-toolbar color="secondary">
+      <ion-title>Menu</ion-title>
+    </ion-toolbar>
+    <div class="ion-padding">
+      <p>Realitza la teva comanda</p>
+    </div>
+  </ion-card>
+
+  <ion-card [routerLink]="'/quiz-menu'" button>
+    <ion-toolbar color="secondary">
+      <ion-title>Quiz-Menu</ion-title>
+    </ion-toolbar>
+    <div class="ion-padding">
+      <p>Juga al nostre quiz</p>
+    </div>
+  </ion-card>
+
+</ion-content>

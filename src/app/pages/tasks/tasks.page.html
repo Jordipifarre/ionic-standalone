@@ -1,0 +1,25 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>tasks</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">tasks</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="container">
+    <form [formGroup]="taskForm">
+      <app-task-list
+        [tasks]="tasks"
+        (toggle)="onToggleTask($event)"
+        (loadMore)="loadMoreTasks($event)">
+      </app-task-list>
+    </form>
+  </div>
+  
+
+</ion-content>

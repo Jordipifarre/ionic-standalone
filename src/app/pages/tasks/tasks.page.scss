@@ -1,0 +1,38 @@
+.container {
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+ion-item {
+  --min-height: 40px;
+  --padding-start: 8px;
+  --padding-end: 8px;
+}
+
+ion-label h2 {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+ion-checkbox {
+  --size: 16px;
+}
+
+@media (max-width: 480px) {
+  .container {
+    max-width: 100%;
+    padding: 0 8px;
+  }
+  ion-label h2 {
+    font-size: 16px;
+    line-height: 20px;
+  }
+  ion-checkbox {
+    --size: 20px;
+  }
+  ion-item {
+    --min-height: 36px;
+  }
+}

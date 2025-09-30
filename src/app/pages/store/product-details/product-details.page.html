@@ -1,0 +1,145 @@
+<ion-header translucent>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Detalls</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" [routerLink]="['/tabs/tasks']">Inici</ion-button>
+      <ion-button fill="clear" [routerLink]="['/tabs/store']">Catàleg</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" *ngIf="product">
+
+  <ion-card>
+    <ion-card-content>
+
+      <div class="product-main-container">
+        <div class="product-image-container">
+          <ion-img
+            [src]="product.images[0]"
+            [alt]="product.title"
+            class="product-image"
+          ></ion-img>
+        </div>
+
+        <div class="product-info-container">
+          <ion-card-header>
+            <ion-card-title>{{ product.title }}</ion-card-title>
+            <ion-card-subtitle>{{ product.brand }} - {{ product.category }}</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-list class="product-data-list" lines="full">
+            <ion-item>
+              <ion-label>Preu: {{ product.price | currency: 'EUR' }}</ion-label>
+            </ion-item>
+            <ion-item>
+              <ion-label>Rating: {{ product.rating }} ⭐️</ion-label>
+            </ion-item>
+            <ion-item>
+              <ion-label>Estoc: {{ product.stock }}</ion-label>
+            </ion-item>
+            <ion-item>
+              <ion-label>Disponibilitat: {{ product.availabilityStatus }}</ion-label>
+            </ion-item>
+          </ion-list>
+        </div>
+      </div>
+
+      
+      <ion-accordion-group expand="none">
+
+        <ion-accordion value="description" *ngIf="product.description">
+          <ion-item slot="header">
+            <ion-label>Descripció</ion-label>
+          </ion-item>
+          <div class="ion-padding" slot="content">
+            {{ product.description }}
+          </div>
+        </ion-accordion>
+
+        <ion-accordion value="tags" *ngIf="product.tags?.length">
+          <ion-item slot="header">
+            <ion-label>Etiquetes</ion-label>
+          </ion-item>
+          <div class="ion-padding" slot="content">
+            <ion-chip *ngFor="let tag of product.tags" color="primary" class="ion-margin">
+              {{ tag }}
+            </ion-chip>
+          </div>
+        </ion-accordion>
+
+        <ion-accordion value="dimensions">
+          <ion-item slot="header">
+            <ion-label>Dimensions</ion-label>
+          </ion-item>
+          <div class="ion-padding" slot="content">
+            <p><strong>Amplada:</strong> {{ product.dimensions.width }} cm</p>
+            <p><strong>Alçada: </strong>{{ product.dimensions.height }} cm</p>
+            <p><strong>Profunditat: </strong> {{ product.dimensions.depth }} cm</p>
+            <p><strong>Pes: </strong>{{ product.weight }} kg</p>
+          </div>
+        </ion-accordion>
+
+        <ion-accordion value="shipping" *ngIf="product.shippingInformation">
+          <ion-item slot="header">
+            <ion-label>Enviament</ion-label>
+          </ion-item>
+          <div class="ion-padding" slot="content">
+            {{ product.shippingInformation }}
+          </div>
+        </ion-accordion>
+
+        <ion-accordion value="returns" *ngIf="product.returnPolicy">
+          <ion-item slot="header">
+            <ion-label>Política de devolució</ion-label>
+          </ion-item>
+          <div class="ion-padding" slot="content">
+            {{ product.returnPolicy }}
+          </div>
+        </ion-accordion>
+
+        <ion-accordion value="warranty" *ngIf="product.warrantyInformation">
+          <ion-item slot="header">
+            <ion-label>Garantia</ion-label>
+          </ion-item>
+          <div class="ion-padding" slot="content">
+            {{ product.warrantyInformation }}
+          </div>
+        </ion-accordion>
+
+        <ion-accordion value="meta" *ngIf="product.meta">
+          <ion-item slot="header">
+            <ion-label>Informació Meta</ion-label>
+          </ion-item>
+          <div class="ion-padding" slot="content">
+            <p><strong>Creat el:</strong> {{ product.meta.createdAt | date:'short' }}</p>
+            <p><strong>Actualitzat el:</strong> {{ product.meta.updatedAt | date:'short' }}</p>
+            <p><strong>Barcode:</strong> {{ product.meta.barcode }}</p>
+            <p><strong>QR Code:</strong> {{ product.meta.qrCode }}</p>
+          </div>
+        </ion-accordion>
+
+        <ion-accordion value="reviews" *ngIf="product.reviews?.length">
+          <ion-item slot="header">
+            <ion-label>Ressenyes ({{ product.reviews.length }})</ion-label>
+          </ion-item>
+          <div class="ion-padding" slot="content">
+            <ion-item *ngFor="let review of product.reviews" lines="none">
+              <ion-label>
+                <h4>{{ review.reviewerName }} ({{ review.rating }} ⭐️)</h4>
+                <p>{{ review.comment }}</p>
+                <p><small>{{ review.date | date:'shortDate' }}</small></p>
+              </ion-label>
+            </ion-item>
+          </div>
+        </ion-accordion>
+
+      </ion-accordion-group>
+      
+
+    </ion-card-content>
+  </ion-card>
+</ion-content>

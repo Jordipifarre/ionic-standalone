@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>La teva comanda</ion-title>
+    <ion-button slot="end" color="medium" [routerLink]="'/menu'">
+      Tornar al menú
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+  <ion-list *ngIf="orderItems.length > 0; else noItems">
+    <ion-item *ngFor="let orderItem of orderItems">
+      <ion-label>
+        <h2>{{ orderItem.item.name }}</h2>
+        <p>
+          Quantitat: {{ orderItem.quantity }}<br>
+          Preu unitari: {{ orderItem.item.price | number: '1.2-2' }} €<br>
+          Subtotal: {{ (orderItem.item.price * orderItem.quantity) | number: '1.2-2' }} €
+        </p>
+      </ion-label>
+
+      <ion-button color="danger" slot="end" (click)="removeItem(orderItem.item.id)">
+        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #noItems>
+    <ion-item>
+      <ion-label>No tens cap producte a la comanda.</ion-label>
+    </ion-item>
+  </ng-template>
+
+  <ion-list-header *ngIf="orderItems.length > 0">
+    <ion-label>
+      <h2>Total: {{ getTotal() | number: '1.2-2' }} €</h2>
+    </ion-label>
+    <ion-button color="danger" (click)="clearOrder()">
+      Buidar comanda
+    </ion-button>
+  </ion-list-header>
+
+  <ion-button [routerLink]="'/'" expand="block" color="medium" class="ion-margin-top">
+    Tornar a Home
+  </ion-button>
+
+</ion-content>
